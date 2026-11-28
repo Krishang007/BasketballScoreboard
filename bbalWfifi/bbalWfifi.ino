@@ -1,14 +1,17 @@
+//libraries used 
 #include <Wire.h>
 #include <Adafruit_GFX.h>
 #include <Adafruit_SSD1306.h>
 #include <WebServer.h>
 #include <WiFi.h>
 
-WebServer server(80);
+WebServer server(80);// Create a web server on port 80
 
+// WiFi credentials
 const char* ssid = "BasketballHub";
 const char* password = "basketball";
 
+// OLED display configuration
 #define SCREEN_WIDTH 128
 #define SCREEN_HEIGHT 64
 Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, -1);
@@ -18,6 +21,7 @@ Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, -1);
 #define BTN_B      14
 #define BUZZER_PIN 27
 
+// Button and buzzer configuration
 int teamAScore = 0;
 int teamBScore = 0;
 int minutes = 0;
@@ -28,13 +32,13 @@ bool timerRunning = false;
 unsigned long lastTick = 0;
 unsigned long lastButtonPress = 0;
 const int debounceDelay = 200;
-
+// Function to sound the buzzer for 500 milliseconds
 void soundBuzzer() {
   digitalWrite(BUZZER_PIN, HIGH);
   delay(500);
   digitalWrite(BUZZER_PIN, LOW);
 }
-
+// Function to reset the game state
 void resetGame() {
   teamAScore = 0;
   teamBScore = 0;
@@ -42,6 +46,7 @@ void resetGame() {
   seconds = 0;
   timerRunning = false;
 }
+// Function to start the WiFi access point and set up the web server
 void startWiFi() {
   WiFi.softAP(ssid, password);
 
