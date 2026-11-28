@@ -1,3 +1,4 @@
+//libraries used for basketball scoreboard
 #include <Wire.h>
 #include <Adafruit_GFX.h>
 #include <Adafruit_SSD1306.h>
@@ -11,7 +12,7 @@ Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, -1);
 #define BTN_A      12
 #define BTN_B      14
 #define BUZZER_PIN 27
-
+//variables to hold the scores and time
 int teamAScore = 0;
 int teamBScore = 0;
 int minutes = 12;
